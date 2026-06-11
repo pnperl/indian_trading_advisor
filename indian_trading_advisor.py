@@ -32,7 +32,7 @@ st.set_page_config(
     initial_sidebar_state="expanded"
 )
 
-# Dark/Modern Custom CSS Inject
+# Dark/Modern Custom CSS Inject (Fixed: changed unsafe_html=True to unsafe_allow_html=True)
 st.markdown("""
 <style>
     .reportview-container {
@@ -62,7 +62,7 @@ st.markdown("""
         font-weight: bold;
     }
 </style>
-""", unsafe_html=True)
+""", unsafe_allow_html=True)
 
 # ==========================================
 # 2. GEMINI AI CLIENT WITH EXPONENTIAL BACKOFF
@@ -173,7 +173,6 @@ def fetch_and_evaluate_vcp(ticker_name):
     symbol = f"{ticker_name}.NS"
     try:
         ticker_obj = yf.Ticker(symbol)
-        # Using period="2y" which is highly robust and contains sufficient days for 200 SMA
         df = ticker_obj.history(period="2y", interval="1d")
         
         if df.empty or len(df) < 220:
@@ -436,20 +435,20 @@ with tab_options:
     
     col_call, col_put = st.columns(2)
     with col_call:
-        st.markdown("<div class='metric-card'>", unsafe_html=True)
+        st.markdown("<div class='metric-card'>", unsafe_allow_html=True)
         st.subheader("🔵 European CALL Option Details")
         st.write(f"**Fair Theoretical Value:** ₹{call_stats['price']:.2f}")
         st.write(f"**Delta:** {call_stats['delta']:.4f} | **Gamma:** {call_stats['gamma']:.6f}")
         st.write(f"**Theta (Daily):** ₹{call_stats['theta']:.2f} | **Vega (1% change):** ₹{call_stats['vega']:.2f}")
-        st.markdown("</div>", unsafe_html=True)
+        st.markdown("</div>", unsafe_allow_html=True)
         
     with col_put:
-        st.markdown("<div class='metric-card'>", unsafe_html=True)
+        st.markdown("<div class='metric-card'>", unsafe_allow_html=True)
         st.subheader("🔴 European PUT Option Details")
         st.write(f"**Fair Theoretical Value:** ₹{put_stats['price']:.2f}")
         st.write(f"**Delta:** {put_stats['delta']:.4f} | **Gamma:** {put_stats['gamma']:.6f}")
         st.write(f"**Theta (Daily):** ₹{put_stats['theta']:.2f} | **Vega (1% change):** ₹{put_stats['vega']:.2f}")
-        st.markdown("</div>", unsafe_html=True)
+        st.markdown("</div>", unsafe_allow_html=True)
         
     st.markdown("---")
     st.subheader("📈 Strategy Payoff Diagram (Expiry)")
